@@ -5,7 +5,7 @@ questions.forEach(function (banana) {
     const btn = banana.querySelector(".question-btn");
 
     btn.addEventListener('click', function () {
-        questions.forEach(function(item){
+         questions.forEach(function(item){
             if (item !==banana){
                 item.classList.remove("show-text");
             }
