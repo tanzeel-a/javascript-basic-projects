@@ -183,7 +183,7 @@ Questions
 */
 .title {
   margin-top: 15vh;
-  margin-bottom: 4rem;
+  margin-bottom: 0.5rem;
 }
 .title h2 {
   color: var(--clr-gold);
@@ -193,6 +193,7 @@ Questions
 .section-center {
   max-width: var(--fixed-width);
 }
+
 .question {
   background: var(--clr-white);
   border-radius: var(--radius);
