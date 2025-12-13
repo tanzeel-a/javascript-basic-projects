@@ -1,4 +1,4 @@
-const menu = [
+const menu = [ 
   {
     id: 1,
     title: "buttermilk pancakes",
@@ -71,13 +71,65 @@ const menu = [
     img: "./images/item-9.jpeg",
     desc: `skateboard fam synth authentic semiotics. Live-edge lyft af, edison bulb yuccie crucifix microdosing.`,
   },
+  {
+    id: 10,
+    title: "Suar ka gosht",
+    category: "Dinner",
+    price: 69.96,
+    img: "./images/item-10.jpeg",
+    desc: `skateboard fam synth authentic semiotics. Live-edge lyft af, edison bulb yuccie crucifix microdosing.`,
+  }
 ];
 
 const sectionCenter = document.querySelector('.section-center');
 
+//dynamic buttons 
+const container =  document.querySelector('.btn-container');
+
+//loading items and displaying all
 window.addEventListener("DOMContentLoaded", function () {
-  console.log("hi");
-  let displayMenu = menu.map(function(item) {
+  displayMenuItems(menu);
+  const categories = menu.reduce(function(acc, item){
+    if (acc.indexOf(item.category) === -1){
+      acc.push(item.category);
+    }
+    return acc;
+  }, ['all']);
+  console.log(categories);
+
+  const categoryBtns = categories.map(function(category) {
+    return `<button class = "filter-btn" type = "button" data-id = '${category}'>${category}</button>`;
+  }).join("");
+  container.innerHTML = categoryBtns;
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+//filter buttons
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      console.log(e.currentTarget.dataset.id);
+      const category = e.currentTarget.dataset.id;
+      const menucategory = menu.filter(function (menuItem) {
+        if (menuItem.category == category) {
+          return menuItem;
+        }
+      });
+      if (category == 'all') {
+        displayMenuItems(menu);
+      } else {
+        displayMenuItems(menucategory);
+      }
+    });
+  });
+
+});
+
+
+
+
+
+function displayMenuItems(menuItems) {
+  // console.log("hi");
+  let displayMenu = menuItems.map(function (item) {
     // console.log(item);
     // console.log(item.title);
     return `<article class="menu-item">
@@ -96,4 +148,4 @@ window.addEventListener("DOMContentLoaded", function () {
   displayMenu = displayMenu.join("");
   console.log(displayMenu);
   sectionCenter.innerHTML = displayMenu;
-});
+}
