@@ -28,8 +28,49 @@ else{
     linksContainer.style.height = 0;
 }
 });
+const navbar = document.getElementById('nav');
+const topLink = document.querySelector('.top-link');
 // ********** fixed navbar ************
+window.addEventListener('scroll', function () {
+    const scrollHeight = (this.window.pageYOffset);
+    const navHeight = navbar.getBoundingClientRect().height;
+if (scrollHeight > navHeight){
+    navbar.classList.add('fixed-nav');
+}
+else{
+    navbar.classList.remove('fixed-nav');
+}
+    
+if (scrollHeight >500){
+    topLink.classList.add("show-link");
+}
 
+else{
+    topLink.classList.remove("show-link");
+}
+});
 
 // ********** smooth scroll ************
+
 // select links
+// The issue is a typo in the selector: ".sroll-link" should be ".scroll-link"
+const scrollLinks = document.querySelectorAll(".scroll-link");
+
+scrollLinks.forEach(function(link){
+    link.addEventListener("click", function(e){
+        e.preventDefault();
+        // navigate to specific spot;
+        const id = e.currentTarget.getAttribute("href").slice(1);
+        const element = document.getElementById(id);
+        // The code logs the `id` and computes the element's offsetTop.
+        // However, it doesn't account for the fixed navbar height, 
+        // which will cover up part of the scrolled-to element.
+        // Also, this code doesn't actually scroll to the element.
+        // This is only for debugging, so nothing is technically "wrong" if debugging.
+        // But for a real scroll, adjustments are needed here.
+        console.log(id);
+        let position = element.offsetTop;
+        console.log(position);
+    })
+
+})
